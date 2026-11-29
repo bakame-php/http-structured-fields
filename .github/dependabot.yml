@@ -1,9 +1,12 @@
 version: 2
 updates:
   - package-ecosystem: "composer"
-    directory: "/"
+    directory: /
     schedule:
-      interval: "weekly"
-      day: "saturday"
+      interval: weekly
     reviewers:
       - "nyamsprod"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+        interval: weekly
