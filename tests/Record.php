@@ -7,6 +7,8 @@ namespace Bakame\Http\StructuredFields;
 use DateTimeImmutable;
 use ValueError;
 
+use function Encoding\base32_decode;
+
 /**
  * @phpstan-type RecordData array{
  *     name: string,
@@ -80,7 +82,7 @@ final class Record
                 Type::Token => Token::fromString($data['value']),
                 Type::Date => (new DateTimeImmutable())->setTimestamp((int) $data['value']),
                 Type::DisplayString => DisplayString::fromDecoded($data['value']),
-                Type::Bytes => Bytes::fromDecoded(base32_decode(encoded: $data['value'], strict: true)),
+                Type::Bytes => Bytes::fromDecoded(base32_decode(data: $data['value'])),
                 default => throw new ValueError('Unknown or unsupported type: '.json_encode($data)),
             },
         };

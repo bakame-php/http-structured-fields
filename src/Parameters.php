@@ -99,14 +99,13 @@ final class Parameters implements ArrayAccess, Countable, IteratorAggregate
             $pairs = $pairs->toStructuredField();
         }
 
-        if (!is_iterable($pairs)) {
-            throw new InvalidArgument('The "'.$pairs::class.'" instance can not be used for creating a .'.self::class.' structured field.');
-        }
+        is_iterable($pairs) || throw new InvalidArgument('The "'.$pairs::class.'" instance can not be used for creating a .'.self::class.' structured field.');
 
         return match (true) {
             $pairs instanceof Parameters,
             $pairs instanceof Dictionary => new self($pairs->toAssociative()),
-            default => new self((function (iterable $pairs) { /* @phpstan-ignore-line */
+            default => new self((function (iterable $pairs) {
+                /** @var iterable<array{0: string, 1: SfItemInput}> $pairs */
                 foreach ($pairs as [$key, $member]) {
                     yield $key => $member;
                 }

@@ -98,14 +98,13 @@ final class Dictionary implements ArrayAccess, Countable, IteratorAggregate
             $pairs = $pairs->toStructuredField();
         }
 
-        if (!is_iterable($pairs)) {
-            throw new InvalidArgument('The "'.$pairs::class.'" instance can not be used for creating a .'.self::class.' structured field.');
-        }
+        is_iterable($pairs) || throw new InvalidArgument('The "'.$pairs::class.'" instance can not be used for creating a .'.self::class.' structured field.');
 
         return match (true) {
             $pairs instanceof Dictionary,
             $pairs instanceof Parameters => new self($pairs->toAssociative()),
-            default => new self((function (iterable $pairs) { /* @phpstan-ignore-line */
+            default => new self((function (iterable $pairs) {
+                /** @var iterable<array{0: string, 1: Member}> $pairs */
                 foreach ($pairs as [$key, $member]) {
                     yield $key => Member::innerListOrItemFromPair($member);
                 }
