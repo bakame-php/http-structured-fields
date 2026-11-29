@@ -70,6 +70,7 @@
         "phpstan": "phpstan analyse -c phpstan.neon --ansi --memory-limit 192M",
         "phpunit": "XDEBUG_MODE=coverage phpunit --coverage-text",
         "phpunit:min": "phpunit --no-coverage",
+        "update-test-fixtures": "@php scripts/update-test-fixtures.php",
         "test": [
             "@phpunit",
             "@phpstan",

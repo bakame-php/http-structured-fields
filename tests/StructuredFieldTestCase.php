@@ -8,6 +8,7 @@ use JsonException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Throwable;
 
 use function implode;
 use function ltrim;
@@ -27,7 +28,15 @@ abstract class StructuredFieldTestCase extends TestCase
             $this->expectException(SyntaxError::class);
         }
 
-        $structuredField = $test->type->parse(implode(', ', $test->raw));
+        if ($test->canFail) {
+            try {
+                $structuredField = $test->type->parse(implode(', ', $test->raw));
+            } catch (Throwable $e) {
+                self::markTestSkipped($test->name.' is failing.parsing and test can fail');
+            }
+        }
+
+        $structuredField ??= $test->type->parse(implode(', ', $test->raw));
 
         if (!$test->mustFail) {
             self::assertSame(
